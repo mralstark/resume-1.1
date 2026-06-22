@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алексей Старков | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#030303',
+                        cardBg: '#09090b',
+                        borderMuted: '#1e1e24',
+                        accentPurp: '#a855f7',
+                        accentBlue: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030303;
+            color: #f4f4f5;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        /* Reveal animation styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Grid background effect */
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-purple-500/30 selection:text-white">
+
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] grid-bg pointer-events-none opacity-70 mask-radial-gradient z-0"></div>
+    <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-[30%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-900/10 blur-[120px] pointer-events-none"></div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-darkBg/60 backdrop-blur-md border-b border-borderMuted/40 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-sm font-semibold tracking-wider hover:text-zinc-400 transition-colors">STARKOV.AI</a>
+            <div class="flex items-center space-x-8 text-sm text-zinc-400">
+                <a href="#about" class="hover:text-white transition-colors">Обо мне</a>
+                <a href="#skills" class="hover:text-white transition-colors">Стек</a>
+                <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
+                <a href="#contact" class="hover:text-white transition-colors">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="min-h-screen pt-32 pb-20 flex flex-col justify-center relative z-10 max-w-5xl mx-auto px-6">
+        <div class="reveal">
+            <div class="inline-flex items-center gap-2 px-3 h-7 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-400 mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Открыт к Junior / Intern позициям
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-none">
+                Алексей Старков
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-medium tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-200 via-zinc-400 to-zinc-500 mb-8">
+                Junior ML / MLOps / Backend Engineer
+            </h2>
+            
+            <p class="text-lg md:text-xl text-zinc-400 max-w-3xl leading-relaxed mb-10 font-light">
+                Студент 2 курса НИЯУ МИФИ («Искусственный интеллект») с коммерчески ориентированным опытом в ML, MLOps и Backend. 
+                Достигаю роста целевых метрик, проектируя масштабируемые микросервисы и внедряя пайплайны дообучения LLM. 
+                Применяю сильную математическую базу и CI/CD автоматизацию для развертывания интеллектуальных систем.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="mailto:a.starkov.42@mail.ru" class="inline-flex items-center justify-center px-6 h-12 rounded-lg bg-white text-black font-medium text-sm hover:bg-zinc-200 transition-all shadow-lg shadow-white/5">
+                    Связаться по Email
+                </a>
+                <a href="https://github.com/mralstark" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 h-12 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium text-sm hover:bg-zinc-800 transition-all">
+                    GitHub Профиль
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 reveal border-t border-zinc-950 pt-10">
+            <div class="p-4 bg-cardBg/50 rounded-xl border border-borderMuted/30">
+                <div class="text-2xl font-bold text-white mb-1">+35%</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider">Скорость гео-поиска</div>
+            </div>
+            <div class="p-4 bg-cardBg/50 rounded-xl border border-borderMuted/30">
+                <div class="text-2xl font-bold text-white mb-1">+30%</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider">Качество LLM-логики</div>
+            </div>
+            <div class="p-4 bg-cardBg/50 rounded-xl border border-borderMuted/30">
+                <div class="text-2xl font-bold text-white mb-1">99.9%</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider">Uptime бэкенда</div>
+            </div>
+            <div class="p-4 bg-cardBg/50 rounded-xl border border-borderMuted/30">
+                <div class="text-2xl font-bold text-white mb-1">НИЯУ МИФИ</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider">Программная инженерия</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 border-t border-borderMuted/30 relative z-10 max-w-5xl mx-auto px-6">
+        <div class="reveal mb-12">
+            <h2 class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-3">Технологический стек</h2>
+            <p class="text-3xl font-bold tracking-tight text-white">Инструменты архитектора ИИ-систем</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <div class="p-6 bg-cardBg/30 rounded-2xl border border-borderMuted/50 backdrop-blur-sm">
+                <h3 class="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Machine Learning & AI
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Fine-tuning LLM</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Deepseek-V3</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Yandex AI Studio</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">PyTorch</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Computer Vision</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">EasyOCR / Whisper</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Prompt Engineering</span>
+                </div>
+            </div>
+
+            <div class="p-6 bg-cardBg/30 rounded-2xl border border-borderMuted/50 backdrop-blur-sm">
+                <h3 class="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Backend & Databases
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Python 3.11</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">FastAPI</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">C / C++</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">PostgreSQL / PostGIS</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">SQLAlchemy</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Redis / Celery</span>
+                </div>
+            </div>
+
+            <div class="p-6 bg-cardBg/30 rounded-2xl border border-borderMuted/50 backdrop-blur-sm">
+                <h3 class="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> DevOps & Frontend
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Docker</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Docker Compose</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">CI/CD (GitHub Actions)</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Bash / Linux</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">React 18</span>
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 border-t border-borderMuted/30 relative z-10 max-w-5xl mx-auto px-6">
+        <div class="reveal mb-16">
+            <h2 class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-3">Опыт реализации и R&D</h2>
+            <p class="text-3xl font-bold tracking-tight text-white">Проекты с доказанной эффективностью</p>
+        </div>
+
+        <div class="space-y-10 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:w-[1px] before:bg-zinc-800/60 pointer-events-none">
+            
+            <div class="reveal pointer-events-auto relative flex flex-col md:flex-row items-start md:justify-between gap-8 md:gap-0">
+                <div class="absolute left-4 md:left-1/2 -translate-x-[7px] w-3.5 h-3.5 rounded-full bg-purple-500 border-4 border-darkBg z-20"></div>
+                <div class="w-full md:w-[46%] md:text-right">
+                    <span class="text-xs font-mono text-purple-400">Кейс «111» · 2024 -- 2025</span>
+                    <h3 class="text-xl font-semibold text-white mt-1 mb-3">Умный поиск рекламных поверхностей</h3>
+                </div>
+                <div class="w-full md:w-[46%] p-6 bg-cardBg/40 rounded-2xl border border-borderMuted/60 hover:border-zinc-700 transition-all duration-300">
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        Спроектировал микросервисный REST API‑оркестратор на FastAPI. Повысил точность мультимодального поиска на <span class="text-white font-medium">[+15%]</span> благодаря алгоритму Weighted RRF + Softmax. Ускорил обработку пространственных запросов на <span class="text-white font-medium">[+35%]</span> с помощью интеграции PostGIS и GiST‑индексов. Настроил CI/CD сократив время деплоя на <span class="text-white font-medium">[+30%]</span>.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">FastAPI</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">PostGIS</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal pointer-events-auto relative flex flex-col md:flex-row-reverse items-start md:justify-between gap-8 md:gap-0">
+                <div class="absolute left-4 md:left-1/2 -translate-x-[7px] w-3.5 h-3.5 rounded-full bg-blue-500 border-4 border-darkBg z-20"></div>
+                <div class="w-full md:w-[46%] md:text-left">
+                    <span class="text-xs font-mono text-blue-400">Хакатон R&D · 2025</span>
+                    <h3 class="text-xl font-semibold text-white mt-1 mb-3">AI-рекомендательная система «ВыпивAI»</h3>
+                </div>
+                <div class="w-full md:w-[46%] p-6 bg-cardBg/40 rounded-2xl border border-borderMuted/60 hover:border-zinc-700 transition-all duration-300">
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        Выступил в роли Team Lead и ML-разработчика. Разработал систему персонализации, увеличившую вовлеченность пользователей баров на <span class="text-white font-medium">[+25%]</span> с помощью тонкой настройки LLM Deepseek-V3. Обеспечил стабильную оркестрацию контейнеров приложения и СУБД с целевым показателем <span class="text-white font-medium">[+99.9%]</span> отказоустойчивости.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Deepseek-V3</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Fine-Tuning</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Docker Compose</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal pointer-events-auto relative flex flex-col md:flex-row items-start md:justify-between gap-8 md:gap-0">
+                <div class="absolute left-4 md:left-1/2 -translate-x-[7px] w-3.5 h-3.5 rounded-full bg-purple-500 border-4 border-darkBg z-20"></div>
+                <div class="w-full md:w-[46%] md:text-right">
+                    <span class="text-xs font-mono text-purple-400">Грант Yandex Cloud · 2024 -- 2025</span>
+                    <h3 class="text-xl font-semibold text-white mt-1 mb-3">MetaReflect Studio</h3>
+                </div>
+                <div class="w-full md:w-[46%] p-6 bg-cardBg/40 rounded-2xl border border-borderMuted/60 hover:border-zinc-700 transition-all duration-300">
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        Реализовал сложную агентную когнитивную архитектуру для больших языковых моделей. Повысил средний балл логического вывода на <span class="text-white font-medium">[+30%]</span> за счет внедрения распределенного пайплайна пост-хок анализа (Snapshot/Audit/Coach). Автоматизировал эвристическую валидацию, ускорив оценку генерации на <span class="text-white font-medium">[+100%]</span>.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">AI Agents</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Yandex AI Studio</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">SQLAlchemy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal pointer-events-auto relative flex flex-col md:flex-row-reverse items-start md:justify-between gap-8 md:gap-0">
+                <div class="absolute left-4 md:left-1/2 -translate-x-[7px] w-3.5 h-3.5 rounded-full bg-zinc-500 border-4 border-darkBg z-20"></div>
+                <div class="w-full md:w-[46%] md:text-left">
+                    <span class="text-xs font-mono text-zinc-400">Инженерный Алгоритм · 2025</span>
+                    <h3 class="text-xl font-semibold text-white mt-1 mb-3">Симулятор клеточных автоматов CoDi</h3>
+                </div>
+                <div class="w-full md:w-[46%] p-6 bg-cardBg/40 rounded-2xl border border-borderMuted/60 hover:border-zinc-700 transition-all duration-300">
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        Разработал высокоэффективный математический веб-симулятор. Ускорил визуализацию сложных численных вычислений и констант на <span class="text-white font-medium">[+20%]</span> посредством переноса вычислительного графа напрямую на клиентскую архитектуру через чистый Canvas API.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">JavaScript</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">Canvas API</span>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500">ГОСТ 19.505</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-borderMuted/30 relative z-10 max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="reveal">
+                <h3 class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-6">Образование</h3>
+                <div class="p-6 bg-cardBg/20 rounded-2xl border border-borderMuted/50">
+                    <div class="text-sm text-purple-400 font-mono mb-2">2024 -- 2028 · Очный бакалавриат</div>
+                    <h4 class="text-lg font-bold text-white mb-1">НИЯУ МИФИ</h4>
+                    <p class="text-sm text-zinc-400 mb-3">Институт интеллектуальных кибернетических систем (ИИКС)</p>
+                    <div class="text-xs text-zinc-500">Направление: Программная инженерия</div>
+                    <div class="text-xs text-zinc-500 mt-1">Профиль: Искусственный интеллект</div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <h3 class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-6">Достижения и Наука</h3>
+                <ul class="space-y-4">
+                    <li class="p-4 bg-cardBg/20 rounded-xl border border-borderMuted/40 text-sm">
+                        <strong class="text-white block mb-1">Полуфиналист TECH SQUAD миссия "ИИ"</strong>
+                        <span class="text-zinc-400">Успешное скоростное проектирование инфраструктурных ИИ-решений.</span>
+                    </li>
+                    <li class="p-4 bg-cardBg/20 rounded-xl border border-borderMuted/40 text-sm">
+                        <strong class="text-white block mb-1">Соавторство в научной публикации</strong>
+                        <span class="text-zinc-400">Статья «Агентная реализация метода "Метакогнитивная саморефлексия" на базе БЯМ».</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 border-t border-borderMuted/30 relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <div class="reveal max-w-xl mx-auto">
+            <h2 class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-3">Связь</h2>
+            <p class="text-4xl font-bold tracking-tight text-white mb-6">Давайте создадим что-то мощное</p>
+            <p class="text-zinc-400 font-light mb-10">
+                Ищу амбициозную команду для решения сложных инфраструктурных, ML и бэкенд задач. Готов показать максимум на стажировке или Junior-позиции.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm font-medium">
+                <a href="mailto:a.starkov.42@mail.ru" class="w-full sm:w-auto inline-flex items-center justify-center px-6 h-12 rounded-xl bg-zinc-900 border border-zinc-800 text-white hover:bg-zinc-800 transition-all">
+                    a.starkov.42@mail.ru
+                </a>
+                <a href="https://github.com/mralstark" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-6 h-12 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 transition-all">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-borderMuted/10 text-center text-xs text-zinc-600">
+        <p>&copy; 2026 Алексей Старков. Powered by Inter & Tailwind CSS.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                reveals.forEach(reveal => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    const elementVisible = 80; // trigger offset
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            // Initial call to reveal elements already in viewport on load
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
